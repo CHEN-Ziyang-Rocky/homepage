@@ -190,6 +190,24 @@
   margin-top: 10px;
 }
 
+.course-list {
+  display: grid;
+  gap: 5px 22px;
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+
+.course-topic {
+  display: block;
+  font-size: 13px;
+}
+
+@media (min-width: 1100px) {
+  .course-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .academic-awards {
   margin-top: 5px;
 }
@@ -463,6 +481,93 @@
 
 .copy-wechat:hover {
   background: rgb(255 255 255 / 13%);
+}
+
+.wechat-dialog {
+  width: min(392px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 16px 50px rgb(18 41 34 / 24%);
+  overscroll-behavior: contain;
+}
+
+.wechat-dialog::backdrop {
+  background: rgb(18 41 34 / 60%);
+}
+
+.wechat-dialog-content {
+  padding: 16px;
+}
+
+.wechat-dialog-header,
+.wechat-dialog-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wechat-dialog-header h2 {
+  font-size: 23px;
+}
+
+.wechat-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.wechat-instruction {
+  margin: 3px 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.wechat-qr {
+  display: block;
+  width: min(100%, 270px);
+  margin: 0 auto 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.wechat-dialog-account {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 14px;
+}
+
+.wechat-dialog .wechat-id {
+  color: var(--muted);
+}
+
+.wechat-dialog .copy-wechat {
+  border-color: #bfcdbd;
+  background: var(--white);
+  color: var(--green);
+}
+
+.wechat-dialog button:focus-visible {
+  outline: 2px solid #648c4a;
+  outline-offset: 2px;
+}
+
+.wechat-dialog button:hover {
+  background: #e5eee1;
 }
 
 .visually-hidden {

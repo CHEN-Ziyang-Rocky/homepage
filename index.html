@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://imrocky.com/assets/rocky-chen.png">
   <title>Ziyang (Rocky) Chen | Software Engineering</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261211-social">
+  <link rel="stylesheet" href="styles.css?v=20261211-wechat">
 </head>
 <body>
   <!-- Bootstrap Icons v1.13.1 · https://github.com/twbs/icons
@@ -87,7 +87,7 @@
           <svg class="social-icon" aria-hidden="true"><use href="#icon-instagram"/></svg>
           <span>Instagram</span>
         </a></li>
-        <li><a class="social-link wechat" href="#wechat" aria-label="WeChat contact details">
+        <li><a class="social-link wechat" id="wechat-trigger" href="#wechat" aria-label="WeChat contact details">
           <svg class="social-icon" aria-hidden="true"><use href="#icon-wechat"/></svg>
           <span>WeChat</span>
         </a></li>
@@ -205,7 +205,19 @@
                 </div>
               </div>
             </header>
-            <p class="coursework"><strong>Coursework:</strong> LLM Deployment, Distributed Server Architecture, Data Science, Web Security</p>
+            <div class="coursework">
+              <strong id="cuhk-coursework">Coursework</strong>
+              <ul class="course-list" aria-labelledby="cuhk-coursework">
+                <li>Information Technology Management</li>
+                <li>Mobile Network Programming and Distributed Server Architecture</li>
+                <li>Blockchain and Applications</li>
+                <li>Emerging Topics in Information Engineering <span class="course-topic">(IoT and Edge Computing)</span></li>
+                <li>Innovation and Entrepreneurship</li>
+                <li>Web Programming and Internet Security</li>
+                <li>Data Science in Practice</li>
+                <li>Advanced Research and Development Project I</li>
+              </ul>
+            </div>
           </article>
           <article class="education-card">
             <header class="organization-heading">
@@ -254,17 +266,34 @@
             <span class="social-mark"><svg class="social-icon" aria-hidden="true"><use href="#icon-instagram"/></svg></span>
             <span>Instagram</span><span class="social-arrow" aria-hidden="true">↗</span>
           </a></li>
-          <li class="social-card wechat" id="wechat">
+          <li class="social-card wechat" id="wechat" data-wechat-contact>
             <span class="social-mark"><svg class="social-icon" aria-hidden="true"><use href="#icon-wechat"/></svg></span>
-            <div>WeChat <span id="wechat-id" class="wechat-id">Rocky_Eudaimonia</span></div>
+            <div>WeChat <span class="wechat-id">Rocky_Eudaimonia</span></div>
             <button class="copy-wechat" type="button" aria-label="Copy WeChat ID" hidden>Copy</button>
-            <span id="wechat-status" class="visually-hidden" role="status"></span>
+            <span class="visually-hidden" role="status"></span>
           </li>
         </ul>
       </div>
     </section>
   </main>
   <footer class="site-footer wrap"><span>© 2026 Ziyang (Rocky) Chen</span><a href="#main">Back to top ↑</a></footer>
-  <script src="assets/contact.js" defer></script>
+  <dialog class="wechat-dialog" id="wechat-dialog" aria-labelledby="wechat-dialog-title">
+    <div class="wechat-dialog-content">
+      <div class="wechat-dialog-header">
+        <h2 id="wechat-dialog-title">Connect on WeChat</h2>
+        <form method="dialog">
+          <button type="submit" class="wechat-close" aria-label="Close WeChat dialog" autofocus>×</button>
+        </form>
+      </div>
+      <p class="wechat-instruction">Scan the QR code in WeChat or copy my WeChat ID.</p>
+      <img class="wechat-qr" src="assets/wechat-qr.jpg" width="888" height="1131" loading="lazy" alt="Rocky’s WeChat QR code">
+      <div class="wechat-dialog-account" data-wechat-contact>
+        <div><strong>WeChat ID</strong><span class="wechat-id">Rocky_Eudaimonia</span></div>
+        <button class="copy-wechat" type="button" aria-label="Copy WeChat ID" hidden>Copy</button>
+        <span class="visually-hidden" role="status"></span>
+      </div>
+    </div>
+  </dialog>
+  <script src="assets/contact.js?v=20261211-wechat" defer></script>
 </body>
 </html>
